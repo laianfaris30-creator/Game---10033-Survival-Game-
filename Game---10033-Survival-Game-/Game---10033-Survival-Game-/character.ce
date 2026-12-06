@@ -1,0 +1,10 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Game___10033_Survival_Game_
+{
+    class character
+    {
+    }
+}

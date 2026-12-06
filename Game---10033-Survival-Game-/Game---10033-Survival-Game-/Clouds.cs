@@ -1,5 +1,4 @@
-﻿
-using MohawkGame2D;
+﻿using MohawkGame2D;
 
 namespace MohawkGame2D
 {

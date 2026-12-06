@@ -1,56 +1,49 @@
-﻿using System.Data.Common;
-using System.Numerics;
+﻿using System.Numerics;
 
 namespace MohawkGame2D
 {
     public class Game
     {
 
-        Texture2D a chibi1;
-        Texture2D a chibi2;
-        Texture2D a chibi3;
-        Texture2D a chibi4;
-        Vector2 achibiPosition = new Vector2(100, 400);
+        Texture2D spritsheetchibi;
 
+        int spritIndex = 0;
+        public Vector2 position = new Vector2(100, 470);
 
-        Vector2 position = new Vector2(150, 550);
+        Vector2 input = new Vector2(0, 0);
+
+        float animationTimer = 0;
+        float animationSpeed = 0.08f;
+
 
         public void Setup()
         {
             Window.SetSize(800, 600);
 
-
-            a chibi1 = Graphics.LoadTexture("Assets/a chibi1.png");
-            a chibi2 = Graphics.LoadTexture("Assets/a chibi2.png");
-            a chibi3 = Graphics.LoadTexture("Assets/a chibi3.png");
-            a chibi4 = Graphics.LoadTexture("Assets/a chibi4.png");
-          
+            spritsheetchibi = Graphics.LoadTexture("Assets/spritsheetchibi.gif");
 
         }
 
-
         public void Update()
         {
-          Window.ClearBackground(173, 216, 230);
+            Window.ClearBackground(173, 216, 230);
 
+            input = new Vector2(0, 0);
 
+            // Grass
             Draw.FillColor = new Color(50, 205, 50);
             Draw.Rectangle(0, 550, 800, 95);
 
+            // Clouds
             Draw.FillColor = new Color(255, 255, 255);
             Draw.Ellipse(155, 100, 100, 50);
-            Draw.Ellipse(250, 215 , 100, 50);
+            Draw.Ellipse(250, 215, 100, 50);
             Draw.Ellipse(100, 215, 100, 50);
 
-            Graphics.Draw(a chibi1, achibiPosition);
+            // Reset movement
+            input = new Vector2(0, 0);
 
-
-
-            Draw.SetFillColor(Color.Red);
-
-            Vector2 input = new Vector2(0, 0);
-
-
+            // Keyboard controls
             if (Input.IsKeyboardKeyDown(KeyboardKey.A))
             {
                 input.X = -1;
@@ -59,8 +52,6 @@ namespace MohawkGame2D
             {
                 input.X = 1;
             }
-
- 
             if (Input.IsKeyboardKeyDown(KeyboardKey.W))
             {
                 input.Y = -1;
@@ -70,12 +61,47 @@ namespace MohawkGame2D
                 input.Y = 1;
             }
 
-            position += input * 70f * Time.DeltaTime;
+            // Move character
+            position += input * 50f * Time.DeltaTime;
 
-            Draw.Circle(position, 20);
+            // Sprite size
+            Vector2 size = new Vector2(80, 80);
+
+            // Animate only when moving
+            if (input.Length() > 0)
+            {
+                animationTimer += Time.DeltaTime;
+
+                if (animationTimer >= animationSpeed)
+                {
+                    spritIndex++;
+
+                    if (spritIndex >= 4)
+                    {
+                        spritIndex = 0;
+                    }
+
+                    animationTimer = 0;
+                }
+            }
+            else
+            {
+                spritIndex = 0;
+                animationTimer = 0;
+            }
+
+            // Select sprite frame
+            Vector2 subsetOrigin = new Vector2(spritIndex * 73, 0);
+
+
+            // Draw character at moving position
+            Graphics.DrawSubset(spritsheetchibi, position, subsetOrigin, size);
+
+
+            // enemies 
 
 
         }
-    }
 
+    }
 }
